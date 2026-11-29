@@ -18,6 +18,7 @@ import type { Product } from '@/lib/types/product.types';
 import logo from '@/shared/assets/logo';
 import personnelImage from '@/shared/assets/personnel.png';
 import bottleImage from '@/shared/assets/bottle.png';
+import neolifeProductImage from '@/shared/assets/neolife-product.png';
 import Image from 'next/image';
 
 export type ActiveView =
@@ -215,7 +216,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 >
                   <div className="absolute inset-0 bg-linear-to-tr from-lime-400/20 to-emerald-400/10 rounded-full blur-3xl" />
                   <Image
-                    src={bottleImage}
+                    src={neolifeProductImage}
                     alt="Lifestyle"
                     className="relative rounded-3xl shadow-2xl border border-emerald-50 dark:border-white/10 rotate-0 hover:scale-[1.02] transition-transform duration-700"
                     referrerPolicy="no-referrer"
