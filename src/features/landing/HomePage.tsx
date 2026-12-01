@@ -18,7 +18,9 @@ import type { Product } from '@/lib/types/product.types';
 import logo from '@/shared/assets/logo';
 import personnelImage from '@/shared/assets/personnel.png';
 import bottleImage from '@/shared/assets/bottle.png';
-import neolifeProductImage from '@/shared/assets/neolife-product.png';
+import productImage1 from '@/shared/assets/product-image1.png';
+import productImage2 from '@/shared/assets/product-image2.png';
+import productImage3 from '@/shared/assets/product-image3.png';
 import Image from 'next/image';
 
 export type ActiveView =
@@ -61,6 +63,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   // Fetch products
   const { products, loading: productsLoading } = useProducts(1, '');
   const featuredProducts = products.slice(0, 6);
+  const productImages = [productImage1, productImage2, productImage3];
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isShopDropdownOpen, setIsShopDropdownOpen] = useState(false);
@@ -215,12 +218,17 @@ export const HomePage: React.FC<HomePageProps> = ({
                   className="relative"
                 >
                   <div className="absolute inset-0 bg-linear-to-tr from-lime-400/20 to-emerald-400/10 rounded-full blur-3xl" />
-                  <Image
-                    src={neolifeProductImage}
-                    alt="Lifestyle"
-                    className="relative rounded-3xl shadow-2xl border border-emerald-50 dark:border-white/10 rotate-0 hover:scale-[1.02] transition-transform duration-700"
-                    referrerPolicy="no-referrer"
-                  />
+                  <div className="relative grid grid-cols-2 gap-3 max-w-lg mx-auto">
+                    {productImages.map((image, index) => (
+                      <Image
+                        key={index}
+                        src={image}
+                        alt={`NexoraLife product ${index + 1}`}
+                        className={`relative rounded-3xl shadow-2xl border border-emerald-50 dark:border-white/10 hover:scale-[1.02] transition-transform duration-700 ${index === 0 ? 'col-span-2 w-full' : 'w-full'}`}
+                        priority={index === 0}
+                      />
+                    ))}
+                  </div>
                 </motion.div>
               </div>
             </section>
