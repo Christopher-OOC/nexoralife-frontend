@@ -8,8 +8,6 @@ import { DashboardMetrics,NetworkStructureProps,FinancialMetricsProps } from '@/
 
 export const NetworkStructure = ({ data }: NetworkStructureProps) => {
   const nodes = [
-    { label: 'Sponsor',  name: data?.sponsorUsername || '—', icon: User },
-    { label: 'Placer',   name: data?.placerUsername || '—', icon: User },
     { label: 'Left Leg', name: data?.leftLegUsername || '—', icon: ArrowRightLeft },
     { label: 'Right Leg',name: data?.rightLegUsername || '—', icon: ArrowRightLeft },
   ];
