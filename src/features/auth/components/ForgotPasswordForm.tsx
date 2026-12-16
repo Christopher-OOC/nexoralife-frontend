@@ -3,6 +3,8 @@ import { motion } from 'motion/react';
 import { User, Mail, ArrowLeft, Send } from 'lucide-react';
 import { Input } from '@/shared/ui/Input';
 import { Button } from '@/shared/ui/Button';
+import { memberService } from '@/lib/api/services/member.service';
+import { useUIStore } from '@/lib/store/uiStore';
 
 interface ForgotPasswordFormProps {
   onBackToLogin: () => void;
@@ -13,14 +15,37 @@ export const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({ onBackTo
   const [username, setUsername] = useState('');
   const [isSent, setIsSent] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const { toast } = useUIStore();
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const submitRequest = async () => {
+    if (!username.trim()) {
+      toast.warning('Username required', 'Enter your username to continue.');
+      return;
+    }
+
     setIsLoading(true);
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    setIsLoading(false);
-    setIsSent(true);
+    try {
+      await memberService.forgotPassword({ username: username.trim() });
+      setIsSent(true);
+    } catch (error: unknown) {
+      let message = 'Please try again.';
+      if (typeof error === 'object' && error !== null && 'response' in error) {
+        const data = (
+          error as { response?: { data?: { message?: string; error?: string } } }
+        ).response?.data;
+        message = data?.message ?? data?.error ?? message;
+      } else if (error instanceof Error) {
+        message = error.message || message;
+      }
+      toast.error('Password reset request failed', message);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    void submitRequest();
   };
 
   return (
